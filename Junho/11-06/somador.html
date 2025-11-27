@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="UTF-8">
+      <title>Site Somador</title>
+	  
+	<style>
+        body{
+            margin: 0px;
+		}
+		#cabecalho{
+			background-color: #363636;
+			width: 100vw;
+			height: 10vh;
+			color: white;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			font: normal 20pt normal;
+		}
+		#cabecalho2{
+			background-color:  #00CED1;
+			width: 100vw;
+			height: 2vh;
+		}
+		
+	#corpo{
+		background-color:  #2E8B57;	
+		width: 100vw;
+		height: 88vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+    #conteudo{
+        background-color: white;
+		color: black;
+		width: 300px;
+		height: 350px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+	#topoconteudo{
+		background-color: #00CED1;
+		width: 300px;
+		height: 2vh;
+	}
+	#chaoconteudo{
+		background-color: #00CED1;
+		width: 300px;
+		height: 2vh;
+	}
+	h1{
+	    font: normal 17pt normal;
+	}
+	#txtn1{
+		width: 13vw;
+	}
+	#txtn2{
+		width: 13vw;
+		margin-top: 5px;
+	}	
+	#botao_somar{
+		widht: 13.5vw;
+		margin-top: 5px;
+		background-color: #87CEEB;
+	}
+	#resposta{
+	    margin-top: 15px;
+	}	
+	</style>
+</head>	
+<body>
+	<div id="cabecalho">
+		SITE - SOMADOR DE NÚMEROS
+	</div>	
+	<div id="cabecalho2"></div>
+	<div id="corpo">
+		<div id="topoconteudo">	</div>
+		<div id="conteudo">
+			<h1>SOMAR NÚMEROS</h1>
+			<input type="number" name="txtn1" id="txtn1">
+			<input type="number" name="txtn2" id="txtn2">
+			<input type="button" value="SOMAR" id="botao_somar" onclick="somar()">
+			<div id="resposta"></div>
+		</div>
+		<div id="chaoconteudo"></div>
+	</div>	
+	<script>
+		function somar(){
+		var tn1 = document.getElementById("txtn1")
+		var tn2 = document.getElementById("txtn2")
+		var n1 = Number(tn1.value)
+		var n2 = Number(tn2.value)
+		var resultado = document.getElementById("resposta")
+		var soma = n1 + n2
+		var soma =(String(soma)).replace(".", ",")
+		resultado.innerHTML = `A soma dos números é: <strong>${soma}</strong>`;               
+	}	
+	</script>	
+</body>	
+</html>

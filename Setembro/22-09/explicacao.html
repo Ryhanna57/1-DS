@@ -1,0 +1,86 @@
+<!DOCTYPE  html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Exemplo de Position com Explicações</title>
+  <style>
+    body {
+	  height: 200vh; /* para testar o fixed ao rolar */
+	  padding: 50px;
+	  position: relative;
+	  font-family: sans-serif;
+	  }
+	  
+	  .box {
+	    width: 250px;
+		height: 120px;
+		color: white;
+		font-weight: bold;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 10px;
+		box-sizing: border-box;
+		margin-bottom: 30px;
+		border-radius: 8px;
+    }
+	 
+	 .static {
+	   background-color: gray;
+	   position: static;
+	}
+	
+	.relative {
+	  background-color: blue;
+	  position: relative;
+	  top: 100px;
+	  left: 20px;
+	}
+	
+	.absolute {
+	  background-color: green;
+	  position: absolute;
+	  top: 250px;
+	  right: 50px;
+	}
+	
+	.fixed {
+	  background-color: red;
+	  position: fixed;
+	  bottom: 10px;
+	  left: 10px;
+	}
+   </style>
+</head>
+<body>
+  <div class="box static">
+    <strong>Static</strong><br>
+    Posição padrão. Segue o fluxo normal da página.
+  </div>
+
+  <div class="box relative">
+    <strong> Relative</strong><br>
+    Move em relação á sua posição original.<br>
+    (top: 20px, left:20px)
+ </div>
+ 
+  <div class="box absolute">
+   <strong>Absolute</strong><br>
+   Posicionada em relação ao elemento pai com position relativo.<br>
+   (top: 100px, right: 50px)
+  </div>
+  
+  <div class="box fixed">
+    <strong>Fixed</strong><br>
+	Fica fixa na tela mesmo ao rolar.<br>
+	(bottom: 10 px, left: 10px)
+  </div>
+  
+</body>
+</html>
+	
+	
+	 
+	
+	

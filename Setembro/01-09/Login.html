@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Tela de Login</title>
+  <style>
+    body {
+	  font-family: 'Segoe UI', sans-serif;
+	  background-color: #e9eff5;
+	  display: flex;
+	  justify-content: center;
+	  height: 100vh;
+	  margin: 0;
+	  }
+	  
+	  .login-container {
+	    background-color: #fff;
+		padding: 40px;
+		border-radius: 10px;
+		box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+		width: 100%;
+		max-width: 350px;
+	  }
+	  
+	  .login-container h2 {
+	    text-align: center;
+		margin-bottom: 25px;
+		color: #333;
+	   }
+	   label {
+	     display: block;
+		 margin-bottom: 5px;
+		 font-weight: 600;
+		 color: #555;
+		}
+		
+		input[type="text"] ,
+		input[type="password"] {
+		  width: 100%;
+		  padding:10px;
+		  margin-bottom: 20px;
+		  border: 1px solid #ccc;
+		  border-radius: 5px;
+		  font-size: 14px;
+		 }
+		 input[type="submit"] {
+		   background-color: #0078D7;
+		   color: white;
+		   border: none;
+		   padding: 12px;
+		   width: 100%;
+		   border-radius: 5px;
+		   font-size: 16px;
+		   cursor: pointer;
+		   transition: background-color 0.3s ease;
+		}
+		
+		input[type="submit"]:hover {
+		  background-color: #005fa3;
+		}
+		
+		.forgot-password {
+		  text-aling: right;
+		  font-size: 13px;
+		  margin-top: -15px;
+		  margin-bottom: 20px;
+		}
+		.forgot-password a {
+		  color: #0078D7;
+		  text-decoration: none;
+		}
+		
+		.forgot-password a:hover {
+		  text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+	<form onsubmit="return login()">
+	  <label for="usuario">Usuário:</label>
+	  <input type="text" id="usuario" name="usuario" required>
+	  
+	  <label for="senha">Senha:</label>
+	  <input type="password" id="senha" name="senha" required>
+	  
+	  <div class="forgot-password">
+	    <a href="#">Esqueceu  a senha?</a>
+	  </div>
+	  
+	  <input type="submit" value="Entrar">
+	</form>
+  </div>	
+	  
+	  <script>
+  function login () {
+    // Aqui você pode validar o login se quiser
+	// Redireciona para a tela principal
+	window.location.href = "principal.html";
+	return false; // evita o envio do formulário
+	}
+  </script>
+</body>
+</html>
+	

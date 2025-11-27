@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz de Conhecimentos Gerais - Primeiro Desenvolvimento de Sistemas - 2025</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #e0e7ff;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+.container {
+  background: #152a45;
+  max-width: 720px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 25px 35px;
+  box-shadow: 0 8px 20px rgba(15,32,39,0.7);
+  color: #d1d9ff;
+}
+h1 {
+  text-align: center;
+  color: #42a5f5;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px #42a5f5;
+}
+.question {
+  margin-bottom: 22px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 2px solid #42a5f5;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  background-color: #203a43;
+}
+.question.correct { background-color: #1b4332; border-color: #00e676; }
+.question.wrong { background-color: #4a1e22; border-color: #ff1744; }
+.question h3 { margin: 0 0 12px 0; font-weight: 600; color: #90caf9; }
+label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  background: #203a43;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+  color: #bbdefb;
+}
+label:hover {
+  background-color: #42a5f5;
+  color: #0f2027;
+  border-color: #90caf9;
+}
+input[type="radio"] {
+  margin-right: 12px;
+  accent-color: #42a5f5;
+  cursor: pointer;
+}
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background-color: #42a5f5;
+  color: #0f2027;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(66,165,245,0.6);
+  transition: background-color 0.3s, box-shadow 0.3s;
+  margin-top: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+button:hover {
+  background-color: #1e88e5;
+  box-shadow: 0 10px 30px rgba(30,136,229,0.8);
+}
+#result {
+  margin-top: 25px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+  color: #42a5f5;
+  min-height: 60px;
+  text-shadow: 0 0 8px #42a5f5;
+}
+#avisoProfessores {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #ffe082;
+}
+.footer-devs {
+  margin-top: 40px;
+  border-top: 1px solid #37474f;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #90caf9;
+  text-align: center;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Novas classes para destaque das alternativas */
+label.correct {
+  background-color: #1b4332 !important; /* verde escuro */
+  border-color: #00e676 !important; /* verde claro */
+  color: #a5d6a7 !important;
+  font-weight: 700;
+}
+label.wrong {
+  background-color: #4a1e22 !important; /* vermelho escuro */
+  border-color: #ff1744 !important; /* vermelho vivo */
+  color: #ef9a9a !important;
+  font-weight: 700;
+}
+label .status-text {
+  font-weight: 700;
+  margin-left: 8px;
+  font-style: italic;
+}
+label.correct .status-text {
+  color: #00e676;
+}
+label.wrong .status-text {
+  color: #ff1744;
+}
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<div class="container" id="inicioContainer">
+  <h1>Quiz de Conhecimentos Gerais</h1>
+  <p>Digite seu nome para começar:</p>
+  <input type="text" id="nomeUsuario" placeholder="Seu nome..." />
+  <button onclick="mostrarEscolha()">Continuar</button>
+</div>
+
+<!-- Escolha do tipo -->
+<div class="container" id="escolhaContainer" style="display:none;">
+  <h1>Você é aluno da ETEC?</h1>
+  <button onclick="iniciarQuiz(true)">Sim, sou aluno</button>
+  <button onclick="iniciarQuiz(false)">Não sou aluno</button>
+</div>
+
+<!-- Quiz -->
+<div class="container" id="quizContainer" style="display:none;">
+  <h1>Bem-vindo, <span id="nomeExibido"></span>!</h1>
+  <form id="quizForm" onsubmit="return false;"></form>
+  <button id="submitBtn" onclick="verificarRespostas()">Ver Resultado</button>
+  <button id="restartBtn" style="display:none;" onclick="reiniciarQuiz()">Refazer o quiz</button>
+  <p id="result"></p>
+  <p id="avisoProfessores"></p>
+  <div class="footer-devs">
+    <p><strong>Primeiro Desenvolvimento de Sistemas - 2025</strong></p>
+    <p>Criadores: Lavínia Ferrari, Ryhanna Marques, Yasmin Borges, Nicoli Emiliano, Mariana Moraes, Rafaela Campos, Stanllei Pereira e Vinicius Campione</p>
+  </div>
+</div>
+
+<script>
+const professores = ["Andrea Avezum", "Ricardo de Moraes", "Jessica Pazeto", "Evaldo Réu", "Wesley Abdo"];
+
+const bancoPerguntas = [
+  { texto: "Qual é a capital do Brasil?", opcoes: ["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"], correta: "Brasília" },
+  { texto: "Quem pintou a Mona Lisa?", opcoes: ["Leonardo da Vinci", "Michelangelo", "Rafael", "Donatello"], correta: "Leonardo da Vinci", pessoa:true },
+  { texto: "Quem escreveu Dom Casmurro?", opcoes: ["Machado de Assis", "José de Alencar", "Clarice Lispector", "Carlos Drummond"], correta: "Machado de Assis", pessoa:true },
+  { texto: "Quem descobriu o Brasil?", opcoes: ["Pedro Álvares Cabral", "Cristóvão Colombo", "Vasco da Gama", "Fernão de Magalhães"], correta: "Pedro Álvares Cabral", pessoa:true },
+  { texto: "Qual é o planeta mais próximo do Sol?", opcoes: ["Mercúrio", "Vênus", "Terra", "Marte"], correta: "Mercúrio" },
+  { texto: "Quem foi o primeiro homem a pisar na Lua?", opcoes: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"], correta: "Neil Armstrong", pessoa:true },
+  { texto: "Qual é o maior oceano do mundo?", opcoes: ["Pacífico", "Atlântico", "Índico", "Ártico"], correta: "Pacífico" },
+  { texto: "Quem inventou a lâmpada elétrica?", opcoes: ["Thomas Edison", "Nikola Tesla", "Alexander Bell", "Benjamin Franklin"], correta: "Thomas Edison", pessoa:true },
+  { texto: "Qual é o animal símbolo da Austrália?", opcoes: ["Canguru", "Coala", "Emu", "Dingo"], correta: "Canguru" },
+  { texto: "Quem criou o computador?", opcoes: ["Alan Turing", "Bill Gates", "Steve Jobs", "Charles Babbage"], correta: "Charles Babbage", pessoa:true },
+  { texto: "Qual é o nome do maior rio do mundo?", opcoes: ["Nilo", "Amazonas", "Mississippi", "Yangtzé"], correta: "Amazonas" },
+  { texto: "Quem pintou o teto da Capela Sistina?", opcoes: ["Michelangelo", "Leonardo da Vinci", "Donatello", "Rafael"], correta: "Michelangelo", pessoa:true },
+  { texto: "Qual o idioma oficial do Brasil?", opcoes: ["Português", "Espanhol", "Inglês", "Francês"], correta: "Português" },
+  { texto: "Quem desenvolveu a teoria da relatividade?", opcoes: ["Albert Einstein", "Isaac Newton", "Galileu Galilei", "Stephen Hawking"], correta: "Albert Einstein", pessoa:true },
+  { texto: "Quem foi o autor de O Pequeno Príncipe?", opcoes: ["Antoine de Saint-Exupéry", "Monteiro Lobato", "J.K. Rowling", "Machado de Assis"], correta: "Antoine de Saint-Exupéry", pessoa:true },
+  { texto: "Qual é o maior planeta do Sistema Solar?", opcoes: ["Júpiter", "Saturno", "Terra", "Netuno"], correta: "Júpiter" },
+  { texto: "Qual o símbolo químico da água?", opcoes: ["H2O", "CO2", "O2", "NaCl"], correta: "H2O" },
+  { texto: "Qual é o continente com mais países?", opcoes: ["África", "Ásia", "Europa", "América"], correta: "África" },
+  { texto: "Quem foi o primeiro presidente do Brasil?", opcoes: ["Deodoro da Fonseca", "Getúlio Vargas", "Juscelino Kubitschek", "Floriano Peixoto"], correta: "Deodoro da Fonseca", pessoa:true },
+  { texto: "Qual é a cor do céu em um dia claro?", opcoes: ["Azul", "Verde", "Amarelo", "Vermelho"], correta: "Azul" }
+];
+
+let perguntasSelecionadas = [];
+let ehAluno = true;
+
+function embaralhar(array) { return array.sort(()=>Math.random()-0.5); }
+
+function mostrarEscolha(){
+  const nome = document.getElementById('nomeUsuario').value.trim();
+  if(!nome){ alert("Digite seu nome para continuar."); return; }
+  document.getElementById('inicioContainer').style.display='none';
+  document.getElementById('escolhaContainer').style.display='block';
+}
+
+function iniciarQuiz(aluno){
+  ehAluno = aluno;
+  document.getElementById('escolhaContainer').style.display='none';
+  document.getElementById('quizContainer').style.display='block';
+  document.getElementById('nomeExibido').textContent=document.getElementById('nomeUsuario').value;
+  perguntasSelecionadas = embaralhar([...bancoPerguntas]).slice(0,15);
+  montarQuiz();
+}
+
+function montarQuiz(){
+  const form=document.getElementById('quizForm'); 
+  form.innerHTML='';
+  perguntasSelecionadas.forEach((p,i)=>{
+    let opcoes=[...p.opcoes];
+    if(!ehAluno && p.pessoa){
+      const profAleatorios = embaralhar([...professores]).slice(0,2);
+      opcoes = embaralhar([...opcoes,...profAleatorios]);
+    } else { opcoes = embaralhar(opcoes); }
+    const div=document.createElement('div'); div.className='question';
+    const h3=document.createElement('h3'); h3.textContent=`${i+1}. ${p.texto}`;
+    div.appendChild(h3);
+    opcoes.forEach(op=>{
+      const label=document.createElement('label');
+      const input=document.createElement('input'); 
+      input.type='radio'; 
+      input.name=`q${i}`; 
+      input.value=op;
+      label.appendChild(input); 
+      label.appendChild(document.createTextNode(op)); 
+      div.appendChild(label);
+    });
+    form.appendChild(div);
+  });
+}
+
+function verificarRespostas(){
+  let acertos=0;
+  perguntasSelecionadas.forEach((p,i)=>{
+    const div=document.querySelectorAll('.question')[i];
+    const selecionada=div.querySelector('input:checked');
+
+    // Limpar classes anteriores e textos de status
+    const labels = div.querySelectorAll('label');
+    labels.forEach(label => {
+      label.classList.remove('correct', 'wrong');
+      const spanStatus = label.querySelector('.status-text');
+      if(spanStatus) spanStatus.remove();
+    });
+
+    if(selecionada && selecionada.value===p.correta){
+      acertos++;
+    }
+
+    // Destacar alternativas e adicionar "correto"/"errado"
+    labels.forEach(label => {
+      const input = label.querySelector('input');
+      if(input.value === p.correta){
+        label.classList.add('correct');
+        // Adicionar " (correto)" se ainda não tiver
+        if(!label.querySelector('.status-text')){
+          const span = document.createElement('span');
+          span.className = 'status-text';
+          span.textContent = ' (correto)';
+          label.appendChild(span);
+        }
+      } else if(selecionada && input === selecionada && input.value !== p.correta){
+        label.classList.add('wrong');
+        // Adicionar " (errado)"
+        if(!label.querySelector('.status-text')){
+          const span = document.createElement('span');
+          span.className = 'status-text';
+          span.textContent = ' (errado)';
+          label.appendChild(span);
+        }
+      }
+    });
+  });
+  document.getElementById('result').textContent=`Você acertou ${acertos} de ${perguntasSelecionadas.length} perguntas!`;
+  document.getElementById('submitBtn').style.display='none';
+  document.getElementById('restartBtn').style.display='block';
+  if(!ehAluno){
+    document.getElementById('avisoProfessores').textContent=
+      "Os nomes Andrea Avezum, Ricardo de Moraes, Jessica Pazeto, Evaldo Réu e Wesley Abdo são professores da ETEC Pedro Badran, do curso de Desenvolvimento de Sistemas – turma de 2025.";
+  } else {
+    document.getElementById('avisoProfessores').textContent='';
+  }
+}
+
+function reiniciarQuiz(){
+  document.getElementById('quizContainer').style.display='none';
+  document.getElementById('inicioContainer').style.display='block';
+  document.getElementById('submitBtn').style.display='block';
+  document.getElementById('restartBtn').style.display='none';
+  document.getElementById('result').textContent='';
+  document.getElementById('avisoProfessores').textContent='';
+  document.getElementById('nomeUsuario').value='';
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,33 @@
+<!Doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="UFT-8">
+<title>ALerta com javaScript com mensagem</title>
+</head>
+</body>
+
+<p>Clique no botão para exibir a caixa de confirmação.</p>
+
+<button onclick="funcao1()">Clique Aqui</button>
+
+<p id="demo"></p>
+
+<script>
+function funcao1()
+{
+var x;
+var r=confirm("Escolha um valor!");
+if (r==true)
+ {
+ x="você pressionou OK!";
+ }
+ else
+  {
+  x="você pressionou Cancelar!";
+  }
+  document.getElementById("demo").innerHTML=x;
+  }
+ </script>
+ 
+ </body>
+ </html>

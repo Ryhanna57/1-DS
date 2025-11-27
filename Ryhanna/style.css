@@ -1,0 +1,54 @@
+/* margens e pedding padrão */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Definido a fonte geral da página */
+body {
+	font-family: 'Arial', sans-serif;
+	line-height: 1.6;
+	background-color: #FFDEAD;
+	color: #333;
+	padding: 20px;
+}
+/* Estilizando o cabeçalho */
+header {
+	background-color: #5F9EA0;
+	color: white;
+	text-align: center;
+	padding: 20px;
+}
+/* Estilo para o conteudo com texto alinhado á esquerda */
+.conteudo h2 {
+	color: #333;
+	font-size: 24px;
+	margin-bottom: 10px;
+}
+.conteudo p {
+	text-align: left;
+	color: #555;
+	font-size: 18px;
+}
+
+/* Estilo para o texto centralizado */
+.texto-centro h2 {
+	color: #333;
+	font-size: 24px;
+	margin-bottom: 10px;
+}
+
+.texto-centro p {
+	text-align: center;
+	color: #A52A2A;
+	font-size: 18px;
+}
+
+/* Estilo para o rodapé */
+footer {
+	text-align: center;
+	margin-top: 20px;
+	font-size: 16px;
+	color: #555;
+}
