@@ -1,0 +1,11 @@
+Divisão inteira -> Par ou Ímpar
+
+      Dividendo         Divisor
+         20                2
+resto     0                10  <- Quociente
+
+Se sobrar resto  -> ímpar
+Se resto for zero -> par
+
+Cálculo do Resto da Divisão inteira
+Resto = Dividendo % 2 => 0 ou 1

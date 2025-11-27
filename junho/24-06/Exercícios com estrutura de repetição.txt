@@ -1,0 +1,16 @@
+Exercícios com estrutura de repetição PARA
+
+Desenvolva algoritmos que resolvam as seguintes situações:
+1 - Mostrar os números de 1 a 100
+para (i=1;i<=100;i++){
+}
+2 - Mostrar os pares entre 100 e 200
+para (i=100;i<=200;i+=2){
+}
+3 - Mostrar os ímpares entre 500 e 1000
+para (i=501;i<=1000;i+=2){
+}
+4 - Mostrar os múltiplos de 5 entre 0 e 100
+5 - Receber e mostrar os dias da semana
+
+Para todos esses exemplos programe a opção de REPETIR o programa

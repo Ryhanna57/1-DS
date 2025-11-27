@@ -1,0 +1,14 @@
+ como tomar banho; 
+1- entrar no banheiro
+2- tirar a roupa
+3- ligar o chuveiro
+4- entrar debaixo da agua
+5- pegar o sabonete
+6- se lavar
+7- enxaguar o corpo
+8- desligar o chuveiro
+9- secar o corpo com a toalha
+10- vestir-se
+11- sair do banheiro
+
+        FIM.
